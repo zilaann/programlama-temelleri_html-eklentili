@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <script>
+           function kare()
+           {
+            var snc = 1;
+            var s_1 = parseInt(document.form.s_1.value);  // Sayı değeri
+            var us = parseInt(document.form.us.value);    // Üs değeri
+
+            // Döngü ile üs alma işlemi
+            for (var i = 1; i <= us; i++) {
+                snc = snc * s_1;
+            }
+
+            // Hesaplanan sonucu 'sonuc' input kutusuna yazdırıyoruz
+            document.form.sonuc.value = snc;
+           }
+        </script>
+    </head>
+    <body>
+        <form name="form">
+            Sayı gir: <input type="text" name="s_1"><br>
+            Us değeri gir: <input type="text" name="us"><br>
+            Sonuç: <input type="text" name="sonuc" readonly><br>
+            <input type="button" onclick="kare()" value="Kare al"><br>
+        </form>
+    </body>
+</html>

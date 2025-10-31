@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Sıralama</title>
+    <script>
+        function dizi() {
+            var d = []; // Öğrenci adları
+            var ort = []; // Öğrencilerin notları
+            var k; // Döngü değişkeni
+
+            // Öğrenci isimlerini ve notlarını al
+            for (k = 0; k < 4; k++) {
+                d[k] = prompt("Adı giriniz:", ""); // Öğrenci adı
+                ort[k] = parseInt(prompt("Notu giriniz:", ""), 10); // Öğrencinin notu
+            }
+
+            // Sıralama işlemi (Buble Sort kullanılıyor)
+            for (var i = 0; i < 3; i++) {
+                for (var j = i + 1; j < 4; j++) {
+                    if (ort[i] < ort[j]) {  // Notları büyükten küçüğe sırala
+                        var tempOrt = ort[i];
+                        ort[i] = ort[j];
+                        ort[j] = tempOrt;
+
+                        var tempAd = d[i];
+                        d[i] = d[j];
+                        d[j] = tempAd;
+                    }
+                }
+            }
+
+            // Tablonun oluşturulması
+            document.write("<table border=1 align=center>");
+            document.write("<tr><th>Öğrenci Adı</th><th>Not</th></tr>");
+            
+            // Öğrencilerin isimleri ve notları
+            for (var i = 0; i < 4; i++) {
+                document.write("<tr><td>" + d[i] + "</td><td>" + ort[i] + "</td></tr>");
+            }
+
+            document.write("</table>");
+        }
+    </script>
+</head>
+<body>
+    <input type="button" value="Notları Sıralamak İçin Tıklayın" onclick="dizi()">
+</body>
+</html>

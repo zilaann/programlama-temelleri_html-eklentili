@@ -1,0 +1,49 @@
+  <html>  
+    <script>
+        var sayac_1=0;
+        var sayac_2=0;
+        var bir= new Array();
+        var iki= new Array();
+        function yaz_1()
+        {
+document.form.iki.value=document.form.bir.value;
+bir[sayac_1]=document.form.iki.value;
+document.form.bir.value=null;
+sayac_1++;
+document.form.sayac_1.value=sayac_1;
+        }
+        function yaz_2()
+        {
+            document.form.bir.value=document.form.iki.value;
+            iki[sayac_2]=document.form.bir.value;
+            document.form.iki.value=null;
+            sayac_2++;
+            document.form.sayac_2.value=sayac_2;
+        }
+        function liste()
+        {
+            document.write("Birinci Kişinin yazdıkları<hr>");
+            for(k=0;k<sayac_1;k++)
+            document.write(bir[k]+"<br>");
+            document.write("<br><br>");
+            document.write("İkinci Kişinin yazdıkları<hr>");
+            for(k=0;k<sayac_2;k++)
+            document.write(iki[k]+"<br>");
+        }
+    </script>
+<head>
+</head>
+<body>
+    <form method="post" name="form">
+    Birinci Kelime<input type="text" name="bir" maxlength="20" size="20">
+    <input type="button" onclick="yaz_1()" value="Birinci">
+    Sayaç_1<input type="text" name="sayac_1" maxlength="20" size="20"><br>
+    İkinci Kelime<input type="text" name="iki" maxlength="20" size="20">
+         <input type="button" onclick="yaz_2()" value="İkinci">
+    Sayaç_2<input type="text" name="sayac_2" maxlength="20" size="20"><br>
+    <input type="button" onclick="liste()" value="Listele">
+    </form>
+    <br>
+    <a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+</body>
+</html>

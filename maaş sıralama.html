@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maaş Sınıflandırma</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #c1a5bc;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 5px;
+            text-align: center;
+        }
+        th {
+            background-color: #ffffff;
+            color: rgb(203, 190, 211);
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+        input[type="button"] 
+        {
+            padding: 5px 10px;
+            background-color: #ae90ac;
+            color: rgba(255, 255, 255, 0.414);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="button"]:hover 
+        {
+            background-color: #785c72;
+        }
+    </style>
+    <script>
+        function dizi() 
+        {
+            var adlar = [];
+            var yaşlar = [];
+            var maaşlar = [];
+            var yüksekMaaş = [];
+            var düşükMaaş = [] ;
+
+            for (var i = 0; i <=9; i++) 
+            {
+                var ad = prompt('Adınızı girin:');
+                var yaş = parseInt(prompt('Yaşınızı girin:'));
+                var maaş = parseFloat(prompt('Maaşınızı girin:'));
+
+                adlar.push(ad);
+                yaşlar.push(yaş);
+                maaşlar.push(maaş);
+
+                if (maaş >= 1000) 
+                {
+                    yüksekMaaş.push({ ad: ad, yaş: yaş, maaş: maaş });
+                } 
+                else 
+                {
+                    düşükMaaş.push({ ad: ad, yaş: yaş, maaş: maaş });
+                }
+            }
+            var yüksekTablo = "<h3>1.000 ve üzeri maaş alanlar</h3><table><tr><th>Ad</th><th>Yaş</th><th>Maaş</th></tr>";
+            yüksekMaaş.forEach(person => 
+            {
+                yüksekTablo += `<tr><td>${person.ad}</td><td>${person.yaş}</td><td>${person.maaş.toFixed(2)}</td></tr>`;
+            });
+            yüksekTablo += "</table>";
+            var düşükTablo = "<h3>1.000 altında maaş alanlar</h3><table><tr><th>Ad</th><th>Yaş</th><th>Maaş</th></tr>";
+            düşükMaaş.forEach(person => 
+            {
+                düşükTablo += `<tr><td>${person.ad}</td><td>${person.yaş}</td><td>${person.maaş.toFixed(2)}</td></tr>`;
+            });
+            düşükTablo += "</table>";
+            document.getElementById("sonuç").innerHTML = yüksekTablo + düşükTablo;
+        }
+    </script>
+</head>
+<body>
+    <h1>Maaş Sınıflandırma</h1>
+    <input type="button" value="Maaşları Gir ve Sınıflandır" onclick="dizi()">
+    <div id="sonuç"></div>
+</body>
+</html>

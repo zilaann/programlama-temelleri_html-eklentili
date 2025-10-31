@@ -1,0 +1,32 @@
+<xmp>
+<html> 
+<head> 
+<script language="JavaScript"> 
+function dizi()
+{
+
+
+
+
+var ort =  new Array();var ad =  new Array(); var x=0;
+for(k=0;k<=4;k++)
+{
+ad[k]=prompt("Ad gir","......");
+ort[k]=prompt("sayı gir","......");
+}
+document.write("<table border=0>");
+	for(k=0;k<=4;k++)
+		{
+		document.write("<tr><td align='left' valign='bottom'>");
+		document.write(ad[k]+"<img align=center src='bar_3.png' width="+ort[k]+" height=75>");
+		document.write(ort[k]+"</td></tr>");
+		}
+}
+</script></head> 
+<body> 
+<form> <input type="button" value="Sayıları gir" onclick="dizi()"></form>
+</body> 
+</html>
+</xmp>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+<a href="yatay_grafik.html">Çalıştır</a>

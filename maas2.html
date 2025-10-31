@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(189, 135, 173);
+        }
+        input[type="button"]{
+            padding: 5px 10px;
+            background-color: #ae90ac;
+            color: rgba(255, 255, 255, 0.414);
+            border: none;
+            border-radius: 5px;
+
+        }
+        input[type="button"]:hover {
+            background-color: #785c72;
+        }
+    </style>
+    <script>
+        var ad=[];
+        var maas =[];
+
+        function maas1()
+        {
+            for(let i=0;i<=1;i++)
+            {
+           ad[i]=prompt("Adı girin..");
+           maas[i]=parseInt(prompt("Maası girin.."));
+        }
+    }
+        function maasg()
+        {
+            document.write("<table border=1><tr>");
+                for(let i=0;i<2;i++)
+                {
+                    let yeni=maas[i]*1.3;
+                    document.write("<td align=center valign='bottom'><img src='a.png' width=50 height="+maas[i]+">");
+                    document.write("<img src='a.png' width=50 height="+yeni+"><br>"+ad[i]+"</td>");
+
+                }
+                document.write("</tr></table>");
+        }
+    </script>
+</head>
+<body><center>
+    <input type="button" onclick="maas1();maasg();" value="Maaaş gir ve tablo oluşturma">
+</center>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        var ad=[];
+        var yas=[];
+        var fiyat=[];
+
+        function otel(){
+            for(var i=0; i<=2; i++){
+
+                ad[i]=prompt("adı gir");
+                yas[i]=parseInt(prompt("yas gir"));
+                fiyat[i]=parseInt(prompt("fiyat gir"));
+
+            }
+            var standartablo ="<h2>Standart Müşteriler</h2><table border='1' align='center' valign='bottom'><tr><th>Ad</th><th>Yas</th><th>Fiyat</th></tr>"
+            var viptablo ="<h2>Vip Müşteriler</h2><table border='1' align='center' valign='bottom'><tr><th>Ad</th><th>Yas</th><th>Fiyat</th></tr>"
+
+            for(var i=0; i<=2; i++){
+                if(fiyat[i]<=200)
+            {
+                standartablo+="<tr><td>Adı:"+ad[i]+"</td><td>yas:"+yas[i]+"</td><td>fiyat:"+fiyat[i]+"</td></tr>";
+            }else{
+
+                viptablo+="<tr><td>Adı:"+ad[i]+"</td><td>yas:"+yas[i]+"</td><td>fiyat:"+fiyat[i]+"</td></tr>";
+
+            }
+        }
+        standartablo +="</table>";
+        viptablo +="</table>";
+        document.write(standartablo+viptablo);
+
+        }
+        function ograf(){
+            document.write("<table border=1><tr>")
+            for(var i=0; i<=2; i++){
+                var yeni= fiyat[i]-(fiyat[i]*0.1);
+                document.write("<td align='center' valign='bottom'><img src='a.png' width=50 height="+fiyat[i]+">");
+                document.write("<img src='a.png' width=50 height="+yeni+"><br>"+ad[i]+"</td>");
+                }
+                document.write("</table></tr>")
+        }
+
+    </script>
+    <input type="button" value="gönder" onclick="otel();ograf();">
+</body>
+</html>

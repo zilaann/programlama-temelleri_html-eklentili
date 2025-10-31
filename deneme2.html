@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var urunad=[3];
+        var fiyat=[3];
+        var stok=[3];
+
+        function urun()
+        {
+            for(var i=0;i<=2;i++)
+        {
+            urunad[i]=prompt("adını gir..");
+            fiyat[i]=parseInt(prompt("fiyatı.."));
+            stok[i]=parseInt(prompt("stok gir.."));
+        }
+            var yuksekfiyattablo ="<h2>50$ yüksek olan</h2><table border='1' align='center' valign='bottom'><tr><th> Ürün Ad</th><th>Fiyat</th><th>Stok Adedi</th></tr>";
+            var dusukfiyattablo ="<h2>50$ düşük olan</h2><table border='1' align='center' valign='bottom'><tr><th> Ürün Ad</th><th>Fiyat</th><th>Stok Adedi</th></tr>";
+               
+                for(var i=0;i<=2;i++)
+                {
+               
+             if(fiyat[i]>=50 )
+            { 
+                yuksekfiyattablo += "<tr><td>urunad:"+urunad[i]+"</td><td>fiyat:"+fiyat[i]+"</td><td>stok adedi:"+stok[i]+"</td></tr>"
+               
+            }else{
+
+                dusukfiyattablo += "<tr><td>urunad:"+urunad[i]+"</td><td>fiyat:"+fiyat[i]+"</td><td>stok adedi:"+stok[i]+"</td></tr>"
+
+            }
+        }
+        yuksekfiyattablo +=" </table>";
+        dusukfiyattablo  +=" </table>";
+
+            document.write(yuksekfiyattablo+dusukfiyattablo);
+        }
+        
+        function urung()
+        {
+            document.write("<table><tr>");
+                for(var i=0;i<=2;i++){
+
+                    var yeni= fiyat[i]*1.2;
+                    document.write("<td align='center' valign='bottom'><img src='a.png' width=50 height="+fiyat[i]+">");
+                    document.write("<img src='a.png' width=50 height="+yeni+"><br>"+urunad[i]+"</td>");
+
+                }
+                document.write("</table></tr>")
+            
+        }
+    </script>
+    <input type="button" onclick="urun(),urung()" value="gönder">
+</body>
+</html>

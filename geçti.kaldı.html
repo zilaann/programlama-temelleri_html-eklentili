@@ -1,0 +1,37 @@
+<html>
+    <head>
+        <script>
+            function islem()
+            {
+                var v=parseInt(document.form.v.value);
+                var f=parseInt(document.form.f.value);
+                var ort=(v*0.4+f*0.6);
+
+                if (ort>= 70)
+            {
+                alert=("Geçti");
+                document.form.ort.value="Geçti";
+            }
+                else
+                {
+                    alert=("Kaldı");
+                    document.form.ort.value="Kaldı";
+                }
+
+            }
+        </script>
+    </head>
+    <body>
+        <fieldset>
+            <legend align="center">Not Hesaplama</legend>
+            <table border="1" cellpadding="10"></table>
+            <form method="post" name="form">
+                Vize:<input type="number" name="v"><br><br>
+                Final:<input type="number" name="f"><br><br>
+                Sonuç:<input type="text" name="ort"><br><br>
+                <input type="button" onclick="islem()" value="Hesapla">
+            </form>
+        </fieldset>
+  <a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+    </body>
+</html>

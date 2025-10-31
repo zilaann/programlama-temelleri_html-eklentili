@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        var ad =[], yas=[], ücret=[];
+
+        function otel(){
+            for(i=0; i<=2; i++){
+                ad[i]=prompt("Adınızı Giriniz: ");
+                yas[i]=parseInt(prompt("Yaşınızı giriniz: "));
+                ücret[i]=parseInt(prompt("Ücreti Giriniz: "));
+            }
+            var standarttablo = "<h2>STANDART MÜŞTERİ</h2><table border=1><tr><th>AD</th><th>YAS</th><th>ÜCRET</th></tr>";
+            var viptablo = "<h2>VİP MÜŞTERİ</h2><table border=1><tr><th>AD</th><th>YAS</th><th>ÜCRET</th></tr>";
+                
+                for(i=0; i<=2; i++){
+
+                    if(ücret[i]>=200){
+
+                        viptablo += "<tr><td>"+ad[i]+"</td><td>"+yas[i]+"</td><td>"+ücret[i]+"</td></tr>";
+                    }
+                        else{
+
+                        standarttablo += "<tr><td>"+ad[i]+"</td><td>"+yas[i]+"</td><td>"+ücret[i]+"</td></tr>";
+                     }
+                    }
+                    standarttablo +="</table>";
+                    viptablo +="</table>";
+
+                    document.write(standarttablo+viptablo);
+                }
+
+                function graf(){
+                    document.write("<table border=1><tr>");
+                    for(i=0; i<=2; i++){
+                        var yeni = ücret[i] - (ücret[i] * 0.1);
+                        document.write("<td align = 'center' valign = 'bottom' ><img src='bordo.png' width = 50 height="+ücret[i]+">");
+                        document.write("<img src='mor.png' width=50 height="+yeni+"><br>"+ad[i]+"</td>");
+                        
+                    }
+     
+                }
+    </script>
+    <input type="button" value="inş yapmışımdır" onclick="otel();graf();">
+</body>
+</html>

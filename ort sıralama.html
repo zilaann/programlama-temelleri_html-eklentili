@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JavaScript Sıralama</title>
+    <script>
+        function sırala() {
+            var ad = new Array();
+            var soyad = new Array();
+            var ort =new Array();
+            var tabloHTML = "<table border='1'><tr><th>Ad</th><th>Soyad</th><th>Ortalama</th></tr>";
+
+            // Kullanıcıdan bilgileri alma
+            for (var i = 0; i <= 4; i++)
+             {
+                ad[i] = prompt(`Kişi +{i + 1} Adını Girin:`);
+                soyad[i] = prompt(`Kişi +{i + 1} Soyadını Girin:`);
+                ort[i] = parseInt(prompt(`Kişi +{i + 1} Ortalamasını Girin:`));
+            }
+
+            // En yüksek notu bulma
+            let highestScore = Math.max(...ort);
+            let highestIndex = ort.indexOf(highestScore) + 1; // Sıra numarası 1'den başlar
+
+            // Tabloda bilgileri gösterme
+            for (var i = 0; i <= 4; i++) 
+            {
+                tabloHTML += `<tr><td>+{ad[i]}</td><td>+{soyad[i]}</td><td>+{ort[i]}</td></tr>`;
+            }
+
+            tabloHTML += "</table>";
+
+            // Tabloyu ekrana yazdırma
+            document.write(tabloHTML);
+            document.write(`<p>En yüksek not: +{highestScore}, +{highestIndex}. sıradaki kişiye aittir.</p>`);
+        }
+    </script>
+</head>
+<body>
+    <input type="button" value="Sırala" onclick="sırala()">
+</body>
+</html>

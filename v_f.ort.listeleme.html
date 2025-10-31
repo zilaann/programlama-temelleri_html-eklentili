@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Tablosu ve Genel Ortalama</title>
+    <script>
+        var d = []; // Öğrenci adları
+        var ort = []; // Ortalamalar
+
+        function notlariAl() {
+            d = []; // Ad listesi sıfırlanır
+            ort = []; // Ortalama listesi sıfırlanır
+
+            for (var k = 0; k < 4; k++) {
+                d[k] = prompt("Adı giriniz:", ""); // Öğrenci adını alır
+                ort[k] = parseInt(prompt("Ortalamanızı giriniz:", "0"), 10); // Ortalamayı alır
+            }
+            ortalamaSırala();
+        }
+
+        function ortalamaSırala() {
+            for (var i = 0; i < 3; i++) {
+                for (var j = i + 1; j < 4; j++) {
+                    if (ort[i] < ort[j]) { // Büyükten küçüğe sıralama yapar
+                        // Ortalama değerlerini yer değiştirir
+                        var tempOrt = ort[i];
+                        ort[i] = ort[j];
+                        ort[j] = tempOrt;
+
+                        // Öğrenci adlarını yer değiştirir
+                        var tempAd = d[i];
+                        d[i] = d[j];
+                        d[j] = tempAd;
+                    }
+                }
+            }
+            tabloOlustur();
+        }
+
+        function tabloOlustur() {
+            // Eski tabloyu sil
+            var eskiTablo = document.getElementById("sonucTablosu");
+            if (eskiTablo) {
+                eskiTablo.remove();
+            }
+
+            // Yeni tablo oluştur
+            var table = document.createElement("table");
+            table.id = "sonucTablosu";
+            table.border = "1";
+            table.align = "center";
+            table.cellPadding = "10";
+            table.cellSpacing = "0";
+
+            // Tablo başlıkları
+            var header = table.createTHead();
+            var headerRow = header.insertRow(0);
+            headerRow.style.backgroundColor = "gray";
+
+            var th1 = document.createElement("th");
+            th1.innerText = "Ad";
+            var th2 = document.createElement("th");
+            th2.innerText = "Ortalama";
+
+            headerRow.appendChild(th1);
+            headerRow.appendChild(th2);
+
+            // Tablo içeriği
+            for (var k = 0; k < d.length; k++) {
+                var row = table.insertRow(-1); // Yeni satır ekle
+
+                if (ort[k] >= 50) {
+                    row.style.backgroundColor = "lightgreen"; // Geçtiyse yeşil
+                    if (ort[k] >= genelOrtalamaHesapla()) {
+                        row.style.backgroundColor = "lightpink"; // Genel ortalamadan yüksekse pembe
+                    }
+                } else {
+                    row.style.backgroundColor = "lightcoral"; // Kaldıysa kırmızı
+                }
+
+                var cell1 = row.insertCell(0);
+                var cell2 = row.insertCell(1);
+
+                cell1.innerText = d[k];
+                cell2.innerText = ort[k];
+            }
+
+            // Tüm notların ortalamasını ekler
+            var footerRow = table.insertRow(-1);
+            footerRow.style.fontWeight = "bold";
+
+            var footerCell1 = footerRow.insertCell(0);
+            footerCell1.innerText = "Genel Ortalama";
+            footerCell1.colSpan = 1;
+
+            var footerCell2 = footerRow.insertCell(1);
+            footerCell2.innerText = genelOrtalamaHesapla();
+
+            document.body.appendChild(table);
+        }
+
+        function genelOrtalamaHesapla() {
+            var toplam = 0;
+            for (var k = 0; k < ort.length; k++) {
+                toplam += ort[k];
+            }
+            return (toplam / ort.length).toFixed(2); // Virgülden sonra 2 basamak gösterir
+        }
+    </script>
+</head>
+<body>
+    <input type="button" value="Notları Gir ve Sırala" onclick="notlariAl()">
+    <a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+</body>
+</html>

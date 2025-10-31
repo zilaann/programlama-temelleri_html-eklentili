@@ -1,0 +1,35 @@
+<xmp>
+<html>
+    <head>
+            <script type="text/javascript">
+                function islem(isaret)
+                {
+                    var s1=parseInt(document.form.s1.value);
+                    var s2=parseInt(document.form.s2.value);
+
+                    switch(isaret)
+                    {
+                        case '+':document.form.sonuc.value=s1+s2;break;
+                        case '-':document.form.sonuc.value=s1-s2;break;
+                        case '/':document.form.sonuc.value=s1/s2;break;
+                        case '*':document.form.sonuc.value=s1*s2;break;
+                    }
+                }
+            </script>
+    </head>
+        <body><center>
+            <form method="post" name="form">
+            1.Sayı <input type="number" name="s1" maxlength="20" size="20">
+            2.Sayı <input type="number" name="s2" maxlength="20" size="20"><br><br>
+            Sonuç<input type="text" name="sonuc" maxlength="20" size="20"><br><br>
+            <input type="button" onclick="islem('+')" value="+">
+            <input type="button" onclick="islem('-')" value="-">
+            <input type="button" onclick="islem('*')" value="*">
+            <input type="button" onclick="islem('/')" value="/">
+            </form>
+            </center>
+        </body>
+</html>
+</xmp>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br><br>
+<a href="işlem_işaretleri.html">Çalıştır</a>

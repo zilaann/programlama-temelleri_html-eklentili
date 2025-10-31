@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>JavaScript</title>
+    <script>
+        function dizi()
+        {
+            var ort=new Array();
+            var bos;
+            var t=0;
+            var ad= new Array();
+            var g_ort=0;
+
+            for( k=0;k<=4;k++){
+             ad[k]=prompt("Adi gir","");
+             ort[k]=parseInt(prompt("Ortalamayı gir",""));
+             t=t+ort[k];
+            }
+             
+                g_ort=t/k;
+                for(i=0;i<=4;i++)
+                for(j=i+1;j<=4;j++)
+                    if(ort[i]>ort[j])
+                        {
+                            bos=ort[i];
+                            ort[i]=ort[j];
+                            ort[j]=bos;
+                        }
+                        document.write("<table border=1 align=center cellpadding=10 cellspacing=10>");
+                        for(k=0;k<=4;k++)
+                        if(ort[k]>=g_ort) document.write("<tr bgcolor=orange><td>"+ad[k]+"</td>");
+                            else 
+                                  document.write("<tr><td>"+ad[k])
+                        document.write("<tr><td align=center cellspacing=10>")
+                            
+
+
+             {
+        }
+    }
+    </script>
+</head>
+<body>
+    <form>
+   <input type="button" onclick="dizi()" value="Notların Ortalaması">
+</form>
+</body>
+</html>

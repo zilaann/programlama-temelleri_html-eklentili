@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <script type="text/javascript">
+            function islem(isaret)
+            {
+                var s1=parseInt (document.form.s1.value);
+                var s2=parseInt (document.form.s2.value);
+
+                switch(isaret)
+                {
+                    case '+':document.form.sonuc.value=s1+s2;break;
+                    case '-':document.form.sonuc.value=s1-s2;break;
+                    case '/':document.form.sonuc.value=s1/s2;break;
+                    case '*':document.form.sonuc.value=s1*s2;break;
+                }
+            }
+
+        </script>
+    </head>
+    <body><center>
+        <form method="POST" name="form">
+            1. Sayı <input type="text" name="s1" maxlength="20" size="20">
+            2. Sayı <input type="text" name="s2" maxlength="20" size="20"><br></br>
+            Sonuç<input type="text" name="sonuc" maxlength="20" size="20"><br></br>
+            <input type="button" onclick="islem('+')" value="+">
+            <input type="button" onclick="islem('-')" value="-">
+            <input type="button" onclick="islem('*')" value="*">
+            <input type="button" onclick="islem('/')" value="/">
+            </form>
+            </center>
+    </body>
+
+    </html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        var ad =[];
+        var yas=[];
+        var maas=[];
+
+        function maasgir(){
+          
+            for(var i=0; i<=2; i++){
+            ad[i]=prompt("ad gir: ");
+            yas[i]=parseInt(prompt("yas gir: "));
+            maas[i]=parseInt(prompt("maas gir: "));
+            }
+            // 1000 üzeri tablo
+            var yüksekTablo = "<h2>Maaşı 1000 ve Üzeri Olanlar</h2><table border='1'><tr><th>Ad</th><th>Yaş</th><th>Maaş</th></tr>";
+            var düşükTablo  = "<h2>Maaşı 1000 Altında Olanlar</h2><table border='1'><tr><th>Ad</th><th>Yaş</th><th>Maaş</th></tr>";
+            for(var i=0; i<=2; i++){
+                    if(maas[i]>=1000){
+                        yüksekTablo += "<tr><td>adı:"+ad[i]+"</td><td>yas:"+yas[i]+"</td><td>maas:"+maas[i]+"</td></tr>";
+                    }
+                    else{
+                        düşükTablo += "<tr><td>adı:"+ad[i]+"</td><td>yas:"+yas[i]+"</td><td>maas:"+maas[i]+"</td></tr>";
+                    }
+            }
+           yüksekTablo += "</table>";
+           düşükTablo += "</table>";
+           document.write(yüksekTablo + düşükTablo);
+        }
+        function mgraf(){
+            document.write("<table><tr>");
+                for(var i=0; i<=2; i++){
+                var  yeni = maas[i]*1.3;
+                document.write("<td align = 'center' valign = 'bottom' ><img src='a.png' width = 50 height="+maas[i]+">");
+                document.write("<img src='a.png' width=50 height="+yeni+"><br>"+ad[i]+"</td>");
+        }
+    }
+    </script>
+<input type="button" value="gönder" onclick="maasgir(),mgraf()"></input>
+</body>
+</html>

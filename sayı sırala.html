@@ -1,0 +1,38 @@
+<xmp>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>JavaScript</title>
+    <script>
+    function dizi()
+    {
+        var a=new Array(); 
+        var bos=0,x=0;
+        for(k=0;k<=4;k++)
+        {
+            x=parseInt(prompt("sayı gir",""));
+            a[k]=x;
+        } 
+        for(i=0;i<4;i++)
+        for(j=i;j<5;j++)
+             if(a[i]>a[j])
+                  {
+                    bos=a[i];
+                    a[i]=a[j];
+                    a[j]=bos;
+                  }
+    for(k=0;k<=4;k++)
+    document.write(a[k]+"<br>");
+    }
+</script>
+</head>
+<body>
+    <form>
+        <input type="button" onclick="dizi()" value="Sayıları Gir">
+    </form>
+</body>
+</html>
+</xmp>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br><br>
+<a href="sayı_sırala.html">Çalıştır</a>

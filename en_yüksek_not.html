@@ -1,0 +1,58 @@
+<html>
+<head>
+<script>
+
+	function dizi()
+		{
+		 var ad = new Array();
+		 var ort = new Array();
+		 var bos;
+		 
+		for( var i = 0; i<5; i++)
+			{
+				ad[i] = prompt("Ad Girin");
+				ort[i] = parseInt(prompt("Ortalama Notu Girin"));
+			}
+				
+	 for (var i = 0; i < 4; i++)
+	 {
+                for (var j = i + 1; j < 5; j++)
+				{
+                    if (ort[i] < ort[j]) 
+                    {
+                        bos = ort[i];
+                        ort[i] = ort[j];
+                        ort[j] = bos;
+
+                        bos = ad[i];
+                        ad[i] = ad[j];
+                        ad[j] = bos;
+                    }
+                }
+            }
+				{
+					var tableContent = "<table border='1'><tr><th>İsim</th><th>Not</th></tr>";
+                    for (var i = 0; i < 5; i++) 
+                    {
+                    tableContent += "<tr><td>" + ad[i] + "</td><td>" + ort[i] + "</td></tr>";
+                    }
+                     tableContent += "</table>";
+
+// En yüksek notu ekle
+                    tableContent += "<p>En yüksek not: " + ort[0] + " ile " + ad[0] + " isimli öğrenciye aittir.</p>";
+
+// Sonuçları tabloya yazdır
+                     document.getElementById("result").innerHTML = tableContent;
+            }
+     }
+    
+</script>
+</head>
+<body>
+<form>
+<input type = "button" onclick = "dizi()" value="hesapla">
+</form>
+<div id="result"></div>
+</body>
+</html>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>

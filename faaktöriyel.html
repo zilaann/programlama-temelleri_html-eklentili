@@ -1,0 +1,34 @@
+<html> 
+<head> <script> 
+
+function gönder ()
+{
+var snc=1 ;
+s_1=parseInt(document.form.s_1.value);
+if(isNaN(s_1) || s_1<0) 
+{
+ alert("Lütfen Geçerli Bir Pozitif Sayı Girin.");
+ return;
+}
+ for( var i=1; i<=s_1; i++)
+ {
+  snc*=i;
+ }
+ document.form.snc.value=snc;
+  {
+    alert("Son i değeri:"+(i-1));
+
+  }
+ }
+ </script>
+ </head>
+ <body>
+  
+ <form name="form">
+ Sayı gir:<input type="text" name="s_1" id="sayı"><br>
+ Sonuç:<input type="text" name="snc" id="sonuc"><br>
+ <input type="button" onclick="gönder()" value="Hesapla">
+ </form>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+</body> 
+ </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JavaScript</title>
+    <script>
+        
+            var vize=new Array();
+            var final=new Array();
+            var ad=new Array();
+            var ort=new Array();
+            var tpl=0;
+
+            function dizi()
+    {
+            for(i=0;i<=5;i++)
+            {
+                ad[i]=prompt("Adı Gir");
+                vize[i]=parseInt(prompt("Vize Gir"));
+                final[i]=parseInt(prompt("Final Gir"));
+                  ort[i]=(vize[i]*0.4+final[i]*0.6);
+                  tpl=tpl+ort[i];
+            }
+            g_ort=tpl/i;
+            {
+                for(i=0;i<5;i++)
+            {
+                document.write("<table border='1'>");
+                if(ort[i]>=g_ort)
+                {
+                    document.write("<tr bgcolor='green'><td>"+ad[i]+"</td><td>"+vize[i]+"</td><td>"+final[i]+"</td><td>"+ort[i]+"</td></tr>");
+                }
+                else
+                {
+                    document.write("<tr bgcolor='red'><td>"+ad[i]+"</td><td>"+vize[i]+"</td><td>"+final[i]+"</td><td>"+ort[i]+"</td></tr>");
+                }
+            }
+              document.write("</table><br>");
+            }
+        }
+    </script>
+</head>
+<body>
+    <form method="post">
+        <input type="button" onclick="dizi()" value="Not Gir">
+    </form>
+    
+</body>
+</html>

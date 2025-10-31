@@ -1,0 +1,29 @@
+<html>
+    <head>
+       <script>
+        var ts=0;
+        var cs=0;
+        function hesap()
+        {
+            sayi=parseInt(document.form.sayi.value);
+            if (sayi%2==0)  cs++;
+                        else
+                            ts++;
+                    document.form.sayi.value=null;
+                    document.form.cift.value=cs;
+                    document.form.tek.value=ts;
+        }
+       </script>
+    </head>
+    <body>
+    <center>
+        <form method="post" name="form">
+            Sayı Girşi Yap<input type="text" name="sayi" maxlength="20" size="20"><br><br>
+            Tek Sayı Adedi<input type="text" name="tek" maxlength="20" size="20"><br><br>
+            Çift Sayı Adedi<input type="text" name="cift" maxlength="20" size="20"><br><br>
+            <input type="button" onclick="hesap()" value="Hesapla">
+        </form>
+    </center>
+    <a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br>
+        </body>
+</html>

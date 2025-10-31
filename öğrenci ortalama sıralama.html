@@ -1,0 +1,50 @@
+<xmp>
+<html>
+<head>
+  <script language="JavaScript">
+    function dizi() {
+      var ad = new Array();  // Adları saklamak için dizi
+      var ort = new Array(); // Ortalama değerleri saklamak için dizi
+      var bos = new Array(); // Boş dizi (sonra sıralama işlemi için kullanılacak)
+      
+      for (var k = 0; k < 4; k++) {  // 4 öğrenci için döngü
+        ad[k] = prompt("Adı girin:", "");  // Kullanıcıdan isim al
+        ort[k] = parseInt(prompt(ad[k] + " adlı kişinin ortalamasını girin:", "0")); // Ortalama al
+      }
+      
+      // Sıralama işlemi için ilk değer ataması
+      var g_ort = ort[0];  
+      for (var i = 0; i < 4; i++) {
+        for (var j = i + 1; j < 4; j++) {
+          if (ort[i] < ort[j]) { // Büyükten küçüğe doğru sıralama
+            // Ortalamalar arasında yer değiştirme
+            bos = ort[i];
+            ort[i] = ort[j];
+            ort[j] = bos;
+            
+            // İsimler arasında da aynı yer değiştirme işlemi
+            bos = ad[i];
+            ad[i] = ad[j];
+            ad[j] = bos;
+          }
+        }
+      }
+      
+      // Sonuçları ekrana yazdır
+      document.write("<table border=1 align='center'>");
+      document.write("<tr><th>Öğrenci Adı</th><th>Ortalama</th></tr>");
+      for (var t = 0; t < 4; t++) {
+        document.write("<tr><td>" + ad[t] + "</td><td>" + ort[t] + "</td></tr>");
+      }
+      document.write("</table>");
+    }
+  </script>
+</head>
+<body>
+  <h2 align="center">Öğrenci Ortalama Sıralama</h2>
+  <script>dizi();</script>
+</body>
+</html>
+</xmp>
+<a href="Web sayfa p.t.html">Ana Sayfa'ya Git</a><br><br>
+<a href="öğrenci_ortalama_sıralama.html">Çalıştır</a>
